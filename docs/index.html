@@ -136,15 +136,15 @@
     نزّل StyleCheck.exe
     <small>ملف واحد، مفيش تثبيت · ويندوز 10 و11</small>
   </a>
-  <p class="note" id="t-win-note">الملف مش موقّع رقميًا، فـ SmartScreen ممكن يشتكي أول تشغيل:
-     More info ثم Run anyway.</p>
+  <p class="note" id="t-win-note">الملف مش موقّع رقميًا، فـ SmartScreen هيقولك إن الناشر مش معروف.
+     البصمة تحت تخليك تتأكد إن الملف هو نفسه اللي اتبنى هنا.</p>
   <p class="note hash" id="t-hash">SHA-256 (v1.0.2): <code>20d7d90324f08602c6300cd2c0271235c43e863af746f428595af0880bf02b6c</code></p>
 
   <h2 id="t-how-title">إزاي بيشتغل</h2>
   <ul class="note" id="t-how" style="padding-inline-start:18px">
     <li>النص بيتنضف: لينكات، سطور حقوق، صيغ التاريخ الصحفي، أسماء الجهات وأسماء العلم بتتشال.</li>
     <li>TF-IDF على حروف (2-4) على حدود الكلمة، وموديل LinearSVC بيرجّع مسافة من الحد الفاصل.</li>
-    <li>سيجمويد معاير بيحوّل المسافة لاحتمال. ECE إنجليزي 0.0023، يعني رقم 70% معناه حوالي 70% فعلًا.</li>
+    <li>سيجمويد معاير بيحوّل المسافة لاحتمال. الرقم اللي بتشوفه هو قوة التقدير، متقاس على بيانات ما اتدربش عليها، ومش احتمال إن الخبر صح.</li>
     <li>نفس الموديل بالظبط في نسخة ويندوز، والاتنين متطابقين لحد 3.5e-07.</li>
   </ul>
 
@@ -175,7 +175,7 @@
       other: 'مفيش تقدير للنص ده', otherBody: 'البرنامج بيقدّر إنجليزي بس دلوقتي. النص اللي لصقته مش إنجليزي، فمش هيديك رقم، لأن الرقم هنا هيبقى تخمين مش تقدير.',
       shortNote: 'النص قصير (أقل من 40 كلمة)، والتقدير على نص قصير أضعف بكتير.',
       empty: 'الصق نص الأول.', loading: 'بيحمّل الموديل…', copied: 'النتيجة اتنسخت.',
-      confNote: (p) => `الرقم معناه إن الموديل، في نصوص زي دي، بيطلع صح في حوالي ${p} من كل 100 حالة. مش معناه إن الخبر صح أو غلط بنفس النسبة.`,
+      confNote: (p) => `الرقم ده هو قوة التقدير على النص اللي فوق، متقاس على بيانات ما اتدربش عليها. مش احتمال إن الخبر صح، ومش نسبة صحة.`,
       toggle: 'English',
     },
     en: {
@@ -189,7 +189,7 @@
       other: 'No estimate for this text', otherBody: 'This app estimates English only right now. What you pasted is not English, so it gives no number: a number here would be a guess wearing a percentage.',
       shortNote: 'The text is short (under 40 words). Estimates on short text are much weaker.',
       empty: 'Paste some text first.', loading: 'Loading the model…', copied: 'Result copied.',
-      confNote: (p) => `What the number means: on texts like this one, the model was right about ${p}% of the time. It is not the chance that the story is true.`,
+      confNote: (p) => `The figure is the strength of the estimate on this text, measured on held-out data. It is not a probability that the story is true.`,
       toggle: 'العربية',
     },
   };
