@@ -85,10 +85,10 @@
   <textarea id="input" placeholder="الصق نص الخبر هنا…" aria-label="نص الخبر"></textarea>
   <div class="row">
     <button class="primary" id="go">قدّر</button>
-    <button class="ghost" id="copy">انسخ النتيجة</button>
+    <button class="ghost hidden" id="copy">انسخ النتيجة</button>
   </div>
 
-  <div class="card" id="card">
+  <div class="card hidden" id="card">
     <p class="verdict" id="verdict">التقدير</p>
     <p class="meta" id="meta"></p>
     <p class="conf" id="conf"></p>
@@ -228,8 +228,14 @@
     $('fill').style.width = '0';
   }
 
+  function reveal() {
+    $('card').classList.remove('hidden');
+    $('copy').classList.remove('hidden');
+  }
+
   function showPlain(title, body, colour) {
     resultState = { plain: true, title, body };
+    reveal();
     $('verdict').textContent = title;
     $('verdict').style.color = colour || 'var(--warn)';
     $('meta').textContent = '';
@@ -257,6 +263,7 @@
       const pct = Math.min(99, Math.round(conf * 100));
       const words = raw.split(/\s+/).filter(Boolean).length;
       resultState = { p_real: res.p_real, conf };
+      reveal();
 
       let colour = 'var(--good)';
       let verdict = t.real;
