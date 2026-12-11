@@ -33,7 +33,7 @@ APP_NAME = "كاشف الأسلوب"
 # Arabic: "experimental" shows the estimate with the measured warning attached.
 # "none" gives no number at all and explains why. Flipping this one line is the
 # whole change; the app, the tests and the exe stay the same otherwise.
-ARABIC_MODE = "experimental"
+ARABIC_MODE = "none"
 SHORT_TEXT_WORDS = 40
 UNCLEAR_BELOW = 0.60
 
