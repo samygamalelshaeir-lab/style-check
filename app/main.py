@@ -29,6 +29,11 @@ from preprocess import prepare, prepare_arabic  # noqa: E402
 from scorer import Model  # noqa: E402
 
 APP_NAME = "كاشف الأسلوب"
+
+# Arabic: "experimental" shows the estimate with the measured warning attached.
+# "none" gives no number at all and explains why. Flipping this one line is the
+# whole change; the app, the tests and the exe stay the same otherwise.
+ARABIC_MODE = "experimental"
 SHORT_TEXT_WORDS = 40
 UNCLEAR_BELOW = 0.60
 
@@ -56,6 +61,10 @@ TEXT = {
         "ar_experimental": "الموديل العربي اتدرب على بيانات تحقق من صحة الادعاءات. لما اتجرّب "
                            "على جهات تحقق تانية ما كانش بيفرّق (نتيجة حوالي 0.5، يعني زي التخمين)، "
                            "فخد الرقم ده كإشارة ضعيفة مش كنتيجة.",
+        "ar_none_title": "مفيش تقدير عربي",
+        "ar_none": "البرنامج مش بيدي رقم للعربي دلوقتي. الموديل العربي اتدرب على بيانات "
+                   "تحقق من صحة الادعاءات، ولما اتجرّب على جهات تحقق تانية ما كانش بيفرّق "
+                   "(نتيجة حوالي 0.5، يعني زي التخمين). رقم بالشكل ده مش تقدير، فمفيش رقم.",
         "lang_ar": "اللغة: عربي",
         "lang_en": "اللغة: إنجليزي",
         "disclaimer_title": "اقرأ ده قبل ما تعتمد على أي رقم",
@@ -93,6 +102,11 @@ TEXT = {
                            "fact-checkers it never saw, it did not separate the two classes "
                            "(macro-F1 about 0.5, i.e. chance), so treat this number as a weak "
                            "signal, not a result.",
+        "ar_none_title": "No Arabic estimate",
+        "ar_none": "The app gives no number for Arabic right now. The Arabic model was trained "
+                   "on fact-checking data and, tested on fact-checkers it never saw, it did not "
+                   "separate the two classes (macro-F1 about 0.5, i.e. chance). A number from "
+                   "that is not an estimate, so there is no number.",
         "lang_ar": "Language: Arabic",
         "lang_en": "Language: English",
         "disclaimer_title": "Read this before you trust any number",
@@ -302,6 +316,10 @@ class App(QWidget):
             self._show_other(t)
             return
 
+        if lang == "ar" and ARABIC_MODE == "none":
+            self._show_no_arabic(t)
+            return
+
         prepared = prepare_arabic(raw) if lang == "ar" else prepare(raw, strip_cues=True)
         words = len(raw.split())
         result = self.models[lang].score(prepared)
@@ -341,6 +359,20 @@ class App(QWidget):
         if lang == "ar":
             self._add_note(f"<b>{t['ar_experimental_title']}</b><br>{t['ar_experimental']}", warn=True)
 
+    def _show_no_arabic(self, t: dict) -> None:
+        """Arabic with no number: the honest answer when the model cannot judge."""
+        self.result_state = {"lang": "ar-none"}
+        self.verdict.setText(t["ar_none_title"])
+        self.verdict.setStyleSheet("color: #7a3b12;")
+        self.meta.setText(t["lang_ar"])
+        self.conf_label.setText("")
+        self.note.setText(t["ar_none"])
+        self.bar.setValue(0)
+        while self.notes_box.count():
+            item = self.notes_box.takeAt(0)
+            if item.widget():
+                item.widget().deleteLater()
+
     def _show_other(self, t: dict) -> None:
         self.result_state = {"lang": "other"}
         self.verdict.setText(t["other_lang_title"])
@@ -374,7 +406,9 @@ class App(QWidget):
         state = getattr(self, "result_state", None)
         if not state:
             return
-        if state.get("lang") == "other":
+        if state.get("lang") == "ar-none":
+            body = f"{t['ar_none_title']}\n{t['ar_none']}"
+        elif state.get("lang") == "other":
             body = f"{t['other_lang_title']}\n{t['other_lang']}"
         else:
             pct = round(state["confidence"] * 100)
