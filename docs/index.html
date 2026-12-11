@@ -2,145 +2,297 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>كاشف الأسلوب · Style Check</title>
-<meta name="description" content="تقدير من أسلوب كتابة الخبر، عربي وإنجليزي. مش فحص حقائق، ومش حكم على الخبر.">
+<meta name="description" content="تقدير من أسلوب كتابة الخبر، إنجليزي. مش فحص حقائق، ومش حكم على الخبر. شغال في المتصفح وعلى ويندوز.">
+<meta name="theme-color" content="#f6f4ef">
 <style>
   :root {
-    --ink: #14211c;
-    --muted: #5c6a63;
-    --paper: #f6f4ef;
-    --card: #ffffff;
-    --line: #e0dbcf;
-    --green: #14342b;
-    --green-soft: #e7efe9;
-    --warn: #7a3b12;
-    --warn-soft: #fdf1e3;
+    --ink: #14211c; --muted: #5c6a63; --paper: #f6f4ef; --card: #ffffff;
+    --line: #e0dbcf; --green: #14342b; --green-soft: #e7efe9;
+    --warn: #7a3b12; --warn-soft: #fdf1e3; --bad: #a03030; --good: #1f6f43;
   }
-  * { box-sizing: border-box; }
+  * { box-sizing: border-box; -webkit-text-size-adjust: 100%; }
   body {
-    margin: 0;
-    background: var(--paper);
-    color: var(--ink);
-    font-family: "Segoe UI", "Cairo", "Tahoma", system-ui, sans-serif;
-    line-height: 1.75;
+    margin: 0; background: var(--paper); color: var(--ink);
+    font-family: "Segoe UI", "Cairo", "Tahoma", system-ui, -apple-system, sans-serif;
+    line-height: 1.7; font-size: 16px;
   }
-  .wrap { max-width: 760px; margin: 0 auto; padding: 48px 22px 72px; }
-  h1 { font-size: 34px; margin: 0 0 6px; letter-spacing: -0.5px; }
-  h2 { font-size: 20px; margin: 40px 0 10px; }
-  .sub { color: var(--muted); font-size: 17px; margin: 0 0 28px; }
-  .btn {
-    display: inline-block; background: var(--green); color: #fff; text-decoration: none;
-    padding: 15px 34px; border-radius: 10px; font-weight: 700; font-size: 17px;
+  .wrap { max-width: 720px; margin: 0 auto; padding: 20px 16px 56px; }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
+  h1 { font-size: 26px; margin: 0; letter-spacing: -0.4px; }
+  .sub { color: var(--muted); font-size: 15px; margin: 2px 0 18px; }
+  .toggle {
+    border: 1px solid var(--line); background: transparent; border-radius: 8px;
+    padding: 7px 12px; font-size: 14px; color: var(--ink); cursor: pointer;
   }
-  .btn:hover { background: #1d4a3c; }
-  .btn small { display: block; font-weight: 400; font-size: 13px; opacity: .85; margin-top: 2px; }
-  .note { color: var(--muted); font-size: 14px; margin-top: 12px; }
+  textarea {
+    width: 100%; min-height: 170px; padding: 12px; border-radius: 12px;
+    border: 1px solid var(--line); background: #fff; font: inherit; resize: vertical;
+    direction: ltr; text-align: left;
+  }
+  textarea[dir="rtl"] { direction: rtl; text-align: right; }
+  .row { display: flex; gap: 10px; margin-top: 12px; align-items: center; }
+  button.primary {
+    background: var(--green); color: #fff; border: none; border-radius: 10px;
+    padding: 13px 26px; font-size: 16px; font-weight: 700; cursor: pointer;
+  }
+  button.primary:disabled { opacity: .6; }
+  button.ghost {
+    background: transparent; border: 1px solid var(--line); border-radius: 10px;
+    padding: 11px 16px; font: inherit; color: var(--ink); cursor: pointer;
+  }
   .card {
     background: var(--card); border: 1px solid var(--line); border-radius: 14px;
-    padding: 20px 22px; margin-top: 26px;
+    padding: 16px; margin-top: 16px;
   }
-  .warn {
-    background: var(--warn-soft); border: 1px solid #f0dcc4; color: var(--warn);
-    border-radius: 12px; padding: 16px 18px; font-size: 15px;
+  .verdict { font-size: 19px; font-weight: 700; margin: 0 0 4px; }
+  .meta { color: var(--muted); font-size: 13px; margin: 0; }
+  .conf { font-size: 15px; font-weight: 600; margin: 10px 0 6px; color: var(--green); }
+  .bar { height: 10px; background: #ece7dc; border-radius: 5px; overflow: hidden; }
+  .bar > div { height: 100%; width: 0; border-radius: 5px; transition: width .35s ease; }
+  .note { color: #55554d; font-size: 13.5px; margin: 8px 0 0; }
+  .note2 { background: var(--paper); border-radius: 8px; padding: 8px 10px; margin-top: 8px; }
+  .warn { background: var(--warn-soft); color: var(--warn); border-radius: 8px; padding: 10px 12px; margin-top: 10px; font-size: 13.5px; }
+  h2 { font-size: 18px; margin: 34px 0 8px; }
+  .disc { background: #efeadf; border-radius: 12px; padding: 14px 16px; font-size: 14px; }
+  .disc ul { margin: 6px 0 0; padding-inline-start: 18px; }
+  .disc li { margin: 4px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 14.5px; margin-top: 6px; }
+  th, td { text-align: right; padding: 8px 4px; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 600; font-size: 13px; }
+  .btn-dl {
+    display: block; text-align: center; background: var(--green); color: #fff;
+    text-decoration: none; padding: 14px 18px; border-radius: 12px; font-weight: 700;
   }
-  ul { padding-inline-start: 20px; margin: 8px 0; }
-  li { margin: 6px 0; }
-  table { width: 100%; border-collapse: collapse; font-size: 15px; margin-top: 8px; }
-  th, td { text-align: right; padding: 9px 6px; border-bottom: 1px solid var(--line); }
-  th { color: var(--muted); font-weight: 600; font-size: 14px; }
-  code {
-    background: #ece7dc; padding: 2px 6px; border-radius: 5px; font-size: 13px;
-    direction: ltr; display: inline-block;
-  }
-  .hash { word-break: break-all; font-size: 13px; }
-  .foot { color: var(--muted); font-size: 14px; margin-top: 40px; border-top: 1px solid var(--line); padding-top: 18px; }
+  .btn-dl small { display: block; font-weight: 400; font-size: 12.5px; opacity: .85; }
+  code { background: #ece7dc; padding: 2px 6px; border-radius: 5px; font-size: 12.5px; direction: ltr; display: inline-block; word-break: break-all; }
+  .hash { font-size: 12px; }
+  .foot { color: var(--muted); font-size: 13px; margin-top: 34px; border-top: 1px solid var(--line); padding-top: 14px; }
   a { color: var(--green); }
-  .pill {
-    display: inline-block; background: var(--green-soft); color: var(--green);
-    border-radius: 999px; padding: 3px 12px; font-size: 13px; font-weight: 600;
-  }
+  .hidden { display: none; }
 </style>
 </head>
 <body>
 <div class="wrap">
 
-  <span class="pill">عربي · English</span>
-  <h1>كاشف الأسلوب</h1>
-  <p class="sub">تلزق نص خبر، فيديك تقدير من طريقة الكتابة، ومعاه رقم بيقول قوة التقدير.
-     مش فحص حقائق، ومش حكم على الخبر.</p>
+  <header>
+    <h1 id="t-title">كاشف الأسلوب</h1>
+    <button class="toggle" id="lang-toggle">English</button>
+  </header>
+  <p class="sub" id="t-sub">تقدير من طريقة الكتابة، مش حكم على الخبر. بيشتغل هنا في المتصفح.</p>
 
-  <a class="btn" href="https://github.com/samygamalelshaeir-lab/style-check/releases/latest">
-    نزّل البرنامج لويندوز
-    <small>StyleCheck.exe · ملف واحد، مفيش تثبيت</small>
-  </a>
-  <p class="note">مجاني ومفتوح المصدر · مفيش نت بعد التنزيل · مفيش حساب · ويندوز 10 و11</p>
+  <textarea id="input" placeholder="الصق نص الخبر هنا…" aria-label="نص الخبر"></textarea>
+  <div class="row">
+    <button class="primary" id="go">قدّر</button>
+    <button class="ghost" id="copy">انسخ النتيجة</button>
+  </div>
 
-  <div class="card">
-    <h2 style="margin-top:0">بيعمل إيه بالظبط</h2>
-    <p style="margin:0">بيقرا الكلمات وطريقة الصياغة، ويقول إن الأسلوب أقرب لأخبار موثوقة
-       ولا لأخبار غير موثوقة، وبيحط رقم لقوة التقدير ده.</p>
-    <ul>
-      <li>مش بيتحقق من الحقائق، ومش بيفتح أي مصدر.</li>
-      <li>مش بيتحقق من المصدر ولا الكاتب ولا تاريخ النشر.</li>
-      <li>مفيش نسبة «صحة». الرقم هو قوة تقدير الموديل على النص، مش احتمال إن الخبر صح.</li>
-      <li>نص قصير؟ بيقولك إن التقدير أضعف. لغة تانية غير عربي وإنجليزي؟ بيقولك ومبيديكش رقم.</li>
-      <li>نص عربي؟ مفيش رقم عربي دلوقتي، والبرنامج بيقول السبب. التفاصيل تحت.</li>
+  <div class="card" id="card">
+    <p class="verdict" id="verdict">التقدير</p>
+    <p class="meta" id="meta"></p>
+    <p class="conf" id="conf"></p>
+    <div class="bar"><div id="fill"></div></div>
+    <p class="note" id="note"></p>
+    <div id="notes"></div>
+  </div>
+
+  <h2 id="t-disc-title">اقرأ ده قبل ما تعتمد على أي رقم</h2>
+  <div class="disc">
+    <ul id="t-disc">
+      <li>ده تقدير من أسلوب الكتابة والكلمات، مش فحص للحقائق.</li>
+      <li>البرنامج مش بيتحقق من المصدر، ولا من كاتب الخبر، ولا من تاريخ النشر.</li>
+      <li>النتيجة مش حكم إن الخبر صحيح أو غلط، ومفيش أي نسبة «صحة» في الشاشة.</li>
+      <li>الرقم هو قوة التقدير من الموديل على النص ده، مش احتمال إن الخبر صح.</li>
+      <li>النص مش بيتبعت لأي سيرفر. كل الحساب بيحصل في المتصفح بتاعك.</li>
     </ul>
   </div>
 
-  <h2>الأرقام، زي ما هي</h2>
-  <p class="note" style="margin-top:0">كل رقم متقاس على بيانات الموديل ما شافش نصها قبل كده، وكل لغة لوحدها.</p>
-
+  <h2 id="t-num-title">الأرقام، زي ما هي</h2>
+  <p class="note" id="t-num-note">متقاسة على بيانات الموديل ما شافش نصها قبل كده.</p>
   <table>
-    <tr><th>إنجليزي · 8,972 نص اختبار</th><th>القيمة</th></tr>
+    <tr><th id="t-num-h1">إنجليزي · 8,972 نص اختبار</th><th>القيمة</th></tr>
     <tr><td>macro-F1</td><td>0.9869</td></tr>
     <tr><td>معايرة الاحتمال (Brier)</td><td>0.0102</td></tr>
   </table>
-
-  <div class="warn" style="margin-top:22px">
-    <strong>والمهم:</strong> على 23 مقال حالي من BBC وGuardian وAl Jazeera English
-    وNPR (مش رويترز)، البرنامج قال «غير موثوق» على <strong>21.7%</strong> منهم.
-    يعني تقريبًا كل خمس مقالات حقيقية من صحافة محترمة، واحدة بتتقال عليها غير موثوقة.
+  <div class="warn" id="t-fp">
+    <strong>والمهم:</strong> على 23 مقال حالي من BBC وGuardian وAl Jazeera English وNPR
+    (مش رويترز)، البرنامج قال «غير موثوق» على <strong>21.7%</strong> منهم. يعني تقريبًا
+    كل خمس مقالات حقيقية من صحافة محترمة، واحدة بتتقال عليها غير موثوقة.
   </div>
 
-  <table style="margin-top:22px">
-    <tr><th>عربي · اختبار «سيب جهة تحقق بره»</th><th>macro-F1</th></tr>
+  <table style="margin-top:16px">
+    <tr><th id="t-ar-h">عربي · اختبار «سيب جهة تحقق بره»</th><th>macro-F1</th></tr>
     <tr><td>متصدقش</td><td>0.400</td></tr>
     <tr><td>مسبار</td><td>0.491</td></tr>
     <tr><td>فتبينوا</td><td>0.516</td></tr>
     <tr><td>FactuelAFP / Verify-sy / مهارات</td><td>0.49 / 0.49 / 0.41</td></tr>
   </table>
-  <p class="note">0.5 يعني زي التخمين. عشان كده التقدير العربي في البرنامج تجريبي،
-     والشاشة بتقول كده قبل ما تدوس. على نفس المنصة اللي اتدرب عليها بيجيب 0.99،
-     والرقم ده مش نتيجة.</p>
+  <p class="note" id="t-ar-note">0.5 يعني زي التخمين. عشان كده مفيش تقدير عربي في البرنامج
+     دلوقتي، والسبب مكتوب على الشاشة لو لصقت نص عربي. اللي بيتقاس إنجليزي بس.</p>
 
-  <h2>إزاي بيشتغل</h2>
-  <ul>
+  <h2 id="t-win-title">نسخة ويندوز</h2>
+  <a class="btn-dl" id="t-dl" href="https://github.com/samygamalelshaeir-lab/style-check/releases/latest">
+    نزّل StyleCheck.exe
+    <small>ملف واحد، مفيش تثبيت · ويندوز 10 و11</small>
+  </a>
+  <p class="note" id="t-win-note">الملف مش موقّع رقميًا، فـ SmartScreen ممكن يشتكي أول تشغيل:
+     More info ثم Run anyway.</p>
+  <p class="note hash" id="t-hash">SHA-256 (v1.0.2): <code>HASH_PLACEHOLDER</code></p>
+
+  <h2 id="t-how-title">إزاي بيشتغل</h2>
+  <ul class="note" id="t-how" style="padding-inline-start:18px">
     <li>النص بيتنضف: لينكات، سطور حقوق، صيغ التاريخ الصحفي، أسماء الجهات وأسماء العلم بتتشال.</li>
-    <li>بعد كده TF-IDF على حروف (2-4) على حدود الكلمة، وموديل LinearSVC بيرجّع مسافة من الحد الفاصل.</li>
-    <li>سيجمويد معاير بيحوّل المسافة لاحتمال، ومنه التقدير وقوته. الخطأ في المعايرة على بيانات ما اتدربش عليها: ECE 0.0023 إنجليزي و0.0042 عربي.</li>
-    <li>الموديلات JSON صغيرة، والتطبيق بيحسب بيها بـ Python عادي من غير scikit-learn، وفيه اختبار بيتأكد إن الحساب مطابق لحد 3.5e-07.</li>
+    <li>TF-IDF على حروف (2-4) على حدود الكلمة، وموديل LinearSVC بيرجّع مسافة من الحد الفاصل.</li>
+    <li>سيجمويد معاير بيحوّل المسافة لاحتمال. ECE إنجليزي 0.0023، يعني رقم 70% معناه حوالي 70% فعلًا.</li>
+    <li>نفس الموديل بالظبط في نسخة ويندوز، والاتنين متطابقين لحد 3.5e-07.</li>
   </ul>
-
-  <h2>التحقق من الملف</h2>
-  <p style="margin:6px 0">SHA-256 لملف <code>StyleCheck.exe</code> في النسخة v1.0.2:</p>
-  <p class="hash"><code>c42c5de17def17099ca5e679c0d0d8e155e8e37fb5e0fd70a278cd52b64bb344</code></p>
-  <p class="note">في PowerShell: <code>Get-FileHash .\StyleCheck.exe -Algorithm SHA256</code></p>
-
-  <h2>قبل ما تشغّله</h2>
-  <p class="note" style="margin-top:0">الملف مش موقّع رقميًا، فـ SmartScreen ممكن يقول
-     «Windows protected your PC»: دوس More info ثم Run anyway. على أجهزة فيها
-     Smart App Control شغال، ويندوز ممكن يمنعه خالص. متغيّرش إعدادات حماية جهازك
-     عشان تشغّل برنامج من حد مش عارفه.</p>
 
   <p class="foot">
     الكود كله على <a href="https://github.com/samygamalelshaeir-lab/style-check">GitHub</a> ·
-    رخصة MIT · الداتا مش في المستودع، ومصادرها وتراخيصها مكتوبة في README.
-    <br>
-    <span dir="ltr" style="display:inline-block; margin-top:8px">Style Check · an estimate from writing style, not a fact-check.</span>
+    رخصة MIT · الداتا مش في المستودع، ومصادرها وتراخيصها في README.
+    <br><span dir="ltr" style="display:inline-block;margin-top:6px">Style Check · an estimate from writing style, not a fact-check.</span>
   </p>
-
 </div>
+
+<script src="app.js"></script>
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const models = {};
+  let uiLang = 'ar';
+  let resultState = null;
+
+  const T = {
+    ar: {
+      title: 'كاشف الأسلوب', sub: 'تقدير من طريقة الكتابة، مش حكم على الخبر. بيشتغل هنا في المتصفح.',
+      ph: 'الصق نص الخبر هنا…', go: 'قدّر', copy: 'انسخ النتيجة',
+      verdict: 'التقدير', conf: 'قوة التقدير',
+      fake: 'أسلوب الكتابة أقرب للأخبار غير الموثوقة', real: 'أسلوب الكتابة أقرب للأخبار الموثوقة',
+      unclear: 'التقدير مش واضح', unclearNote: 'الأسلوب بين الاتنين، فمفيش تقدير تقدر تعتمد عليه.',
+      langEn: 'اللغة: إنجليزي', langAr: 'اللغة: عربي',
+      arNone: 'مفيش تقدير عربي', arNoneBody: 'البرنامج مش بيدي رقم للعربي دلوقتي. الموديل العربي اتدرب على بيانات تحقق من صحة الادعاءات، ولما اتجرّب على جهات تحقق تانية ما كانش بيفرّق (نتيجة حوالي 0.5، يعني زي التخمين). رقم بالشكل ده مش تقدير، فمفيش رقم.',
+      other: 'مفيش تقدير للنص ده', otherBody: 'البرنامج بيقدّر إنجليزي بس دلوقتي. النص اللي لصقته مش إنجليزي، فمش هيديك رقم، لأن الرقم هنا هيبقى تخمين مش تقدير.',
+      shortNote: 'النص قصير (أقل من 40 كلمة)، والتقدير على نص قصير أضعف بكتير.',
+      empty: 'الصق نص الأول.', loading: 'بيحمّل الموديل…', copied: 'النتيجة اتنسخت.',
+      confNote: (p) => `الرقم معناه إن الموديل، في نصوص زي دي، بيطلع صح في حوالي ${p} من كل 100 حالة. مش معناه إن الخبر صح أو غلط بنفس النسبة.`,
+      toggle: 'English',
+    },
+    en: {
+      title: 'Style Check', sub: 'An estimate from how it is written, not a verdict on the story. Runs in your browser.',
+      ph: 'Paste the article here…', go: 'Estimate', copy: 'Copy result',
+      verdict: 'Estimate', conf: 'Strength of the estimate',
+      fake: 'The writing style is closer to unreliable news', real: 'The writing style is closer to reliable news',
+      unclear: 'The estimate is unclear', unclearNote: 'The style sits between the two, so there is no estimate worth relying on.',
+      langEn: 'Language: English', langAr: 'Language: Arabic',
+      arNone: 'No Arabic estimate', arNoneBody: 'The app gives no number for Arabic right now. The Arabic model was trained on fact-checking data and, tested on fact-checkers it never saw, it did not separate the two classes (macro-F1 about 0.5, i.e. chance). A number from that is not an estimate, so there is no number.',
+      other: 'No estimate for this text', otherBody: 'This app estimates English only right now. What you pasted is not English, so it gives no number: a number here would be a guess wearing a percentage.',
+      shortNote: 'The text is short (under 40 words). Estimates on short text are much weaker.',
+      empty: 'Paste some text first.', loading: 'Loading the model…', copied: 'Result copied.',
+      confNote: (p) => `What the number means: on texts like this one, the model was right about ${p}% of the time. It is not the chance that the story is true.`,
+      toggle: 'العربية',
+    },
+  };
+
+  function applyLang() {
+    const t = T[uiLang];
+    document.documentElement.lang = uiLang;
+    document.documentElement.dir = uiLang === 'ar' ? 'rtl' : 'ltr';
+    $('t-title').textContent = t.title;
+    $('t-sub').textContent = t.sub;
+    $('input').placeholder = t.ph;
+    $('go').textContent = t.go;
+    $('copy').textContent = t.copy;
+    $('lang-toggle').textContent = t.toggle;
+    if (!resultState) $('verdict').textContent = t.verdict;
+  }
+
+  async function model(lang) {
+    if (models[lang]) return models[lang];
+    const res = await fetch('model_' + lang + '.json');
+    models[lang] = new Model(await res.json());
+    return models[lang];
+  }
+
+  function note(text, cls) {
+    const div = document.createElement('div');
+    div.className = cls || 'note note2';
+    div.textContent = text;
+    $('notes').appendChild(div);
+  }
+
+  function reset() {
+    $('notes').innerHTML = '';
+    $('conf').textContent = '';
+    $('note').textContent = '';
+    $('fill').style.width = '0';
+  }
+
+  function showPlain(title, body, colour) {
+    resultState = { plain: true, title, body };
+    $('verdict').textContent = title;
+    $('verdict').style.color = colour || 'var(--warn)';
+    $('meta').textContent = '';
+    reset();
+    if (body) $('note').textContent = body;
+  }
+
+  async function run() {
+    const t = T[uiLang];
+    const raw = $('input').value.trim();
+    if (!raw) { showPlain(t.empty, '', 'var(--muted)'); return; }
+    const lang = detectLanguage(raw);
+    $('input').dir = lang === 'ar' ? 'rtl' : 'ltr';
+
+    if (lang === 'other') { showPlain(t.other, t.otherBody); return; }
+    if (lang === 'ar') { showPlain(t.arNone, t.arNoneBody); return; }
+
+    $('go').disabled = true;
+    $('note').textContent = t.loading;
+    try {
+      const m = await model('en');
+      const prepared = prepareEnglish(raw);
+      const res = m.score(prepared);
+      const conf = Math.max(res.p_real, 1 - res.p_real);
+      const pct = Math.min(99, Math.round(conf * 100));
+      const words = raw.split(/\s+/).filter(Boolean).length;
+      resultState = { p_real: res.p_real, conf };
+
+      let colour = 'var(--good)';
+      let verdict = t.real;
+      if (conf < 0.60) { verdict = t.unclear; colour = '#8a6d1f'; }
+      else if (res.p_real < 0.5) { verdict = t.fake; colour = 'var(--bad)'; }
+
+      $('verdict').textContent = verdict;
+      $('verdict').style.color = colour;
+      $('meta').textContent = t.langEn;
+      $('conf').textContent = t.conf + ': ' + pct + '%';
+      $('fill').style.width = pct + '%';
+      $('fill').style.background = colour;
+      $('note').textContent = t.confNote(pct);
+      $('notes').innerHTML = '';
+      if (words < 40) note(t.shortNote);
+      if (conf < 0.60) note(t.unclearNote);
+    } catch (err) {
+      showPlain(t.other, String(err), 'var(--bad)');
+    } finally {
+      $('go').disabled = false;
+    }
+  }
+
+  $('go').addEventListener('click', run);
+  $('lang-toggle').addEventListener('click', () => { uiLang = uiLang === 'ar' ? 'en' : 'ar'; applyLang(); });
+  $('copy').addEventListener('click', async () => {
+    const t = T[uiLang];
+    if (!resultState) return;
+    const body = resultState.plain
+      ? resultState.title + '\n' + resultState.body
+      : [$('verdict').textContent, $('conf').textContent, $('meta').textContent].filter(Boolean).join('\n');
+    const disc = Array.from(document.querySelectorAll('#t-disc li')).map((li) => '• ' + li.textContent).join('\n');
+    try { await navigator.clipboard.writeText(body + '\n\n' + disc); $('note').textContent = t.copied; } catch (e) {}
+  });
+  applyLang();
+})();
+</script>
 </body>
 </html>
