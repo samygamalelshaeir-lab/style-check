@@ -24,22 +24,17 @@ jobs:
           pip install pyinstaller PySide6
 
       - name: Build the exe
+        shell: pwsh
         run: |
-          pyinstaller --noconfirm --onefile --windowed --name StyleCheck ^
-            --add-data "models;models" ^
-            --exclude-module PySide6.QtWebEngineCore --exclude-module PySide6.QtWebEngineWidgets ^
-            --exclude-module PySide6.QtQml --exclude-module PySide6.QtQuick ^
-            --exclude-module PySide6.Qt3DCore --exclude-module PySide6.QtMultimedia ^
-            app/main.py
+          pyinstaller --noconfirm --onefile --windowed --name StyleCheck --add-data "models;models" --exclude-module PySide6.QtWebEngineCore --exclude-module PySide6.QtWebEngineWidgets --exclude-module PySide6.QtQml --exclude-module PySide6.QtQuick --exclude-module PySide6.Qt3DCore --exclude-module PySide6.QtMultimedia app/main.py
 
-      - name: Hash and verify the build starts
+      - name: Hash the build
         shell: pwsh
         run: |
           $hash = (Get-FileHash dist/StyleCheck.exe -Algorithm SHA256).Hash.ToLower()
           "SHA-256: $hash" | Out-File -Encoding utf8 dist/StyleCheck.exe.sha256
           Get-Content dist/StyleCheck.exe.sha256
-          $size = (Get-Item dist/StyleCheck.exe).Length
-          "size: $size bytes"
+          (Get-Item dist/StyleCheck.exe).Length
 
       - name: Attach to the release
         if: github.event_name == 'release'
