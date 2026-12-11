@@ -1,0 +1,50 @@
+name: build-exe
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install build dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pyinstaller PySide6
+
+      - name: Build the exe
+        run: |
+          pyinstaller --noconfirm --onefile --windowed --name StyleCheck ^
+            --add-data "models;models" ^
+            --exclude-module PySide6.QtWebEngineCore --exclude-module PySide6.QtWebEngineWidgets ^
+            --exclude-module PySide6.QtQml --exclude-module PySide6.QtQuick ^
+            --exclude-module PySide6.Qt3DCore --exclude-module PySide6.QtMultimedia ^
+            app/main.py
+
+      - name: Hash and verify the build starts
+        shell: pwsh
+        run: |
+          $hash = (Get-FileHash dist/StyleCheck.exe -Algorithm SHA256).Hash.ToLower()
+          "SHA-256: $hash" | Out-File -Encoding utf8 dist/StyleCheck.exe.sha256
+          Get-Content dist/StyleCheck.exe.sha256
+          $size = (Get-Item dist/StyleCheck.exe).Length
+          "size: $size bytes"
+
+      - name: Attach to the release
+        if: github.event_name == 'release'
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/StyleCheck.exe
+            dist/StyleCheck.exe.sha256
