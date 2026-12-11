@@ -44,7 +44,7 @@
 بصمة ملف `StyleCheck.exe` في النسخة v1.0.2:
 
 ```
-c42c5de17def17099ca5e679c0d0d8e155e8e37fb5e0fd70a278cd52b64bb344
+20d7d90324f08602c6300cd2c0271235c43e863af746f428595af0880bf02b6c
 ```
 
 في PowerShell:
