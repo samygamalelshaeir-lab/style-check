@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>كاشف الأسلوب · Style Check</title>
+<meta name="description" content="تقدير من أسلوب كتابة الخبر، عربي وإنجليزي. مش فحص حقائق، ومش حكم على الخبر.">
+<style>
+  :root {
+    --ink: #14211c;
+    --muted: #5c6a63;
+    --paper: #f6f4ef;
+    --card: #ffffff;
+    --line: #e0dbcf;
+    --green: #14342b;
+    --green-soft: #e7efe9;
+    --warn: #7a3b12;
+    --warn-soft: #fdf1e3;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Segoe UI", "Cairo", "Tahoma", system-ui, sans-serif;
+    line-height: 1.75;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 48px 22px 72px; }
+  h1 { font-size: 34px; margin: 0 0 6px; letter-spacing: -0.5px; }
+  h2 { font-size: 20px; margin: 40px 0 10px; }
+  .sub { color: var(--muted); font-size: 17px; margin: 0 0 28px; }
+  .btn {
+    display: inline-block; background: var(--green); color: #fff; text-decoration: none;
+    padding: 15px 34px; border-radius: 10px; font-weight: 700; font-size: 17px;
+  }
+  .btn:hover { background: #1d4a3c; }
+  .btn small { display: block; font-weight: 400; font-size: 13px; opacity: .85; margin-top: 2px; }
+  .note { color: var(--muted); font-size: 14px; margin-top: 12px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    padding: 20px 22px; margin-top: 26px;
+  }
+  .warn {
+    background: var(--warn-soft); border: 1px solid #f0dcc4; color: var(--warn);
+    border-radius: 12px; padding: 16px 18px; font-size: 15px;
+  }
+  ul { padding-inline-start: 20px; margin: 8px 0; }
+  li { margin: 6px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; margin-top: 8px; }
+  th, td { text-align: right; padding: 9px 6px; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 600; font-size: 14px; }
+  code {
+    background: #ece7dc; padding: 2px 6px; border-radius: 5px; font-size: 13px;
+    direction: ltr; display: inline-block;
+  }
+  .hash { word-break: break-all; font-size: 13px; }
+  .foot { color: var(--muted); font-size: 14px; margin-top: 40px; border-top: 1px solid var(--line); padding-top: 18px; }
+  a { color: var(--green); }
+  .pill {
+    display: inline-block; background: var(--green-soft); color: var(--green);
+    border-radius: 999px; padding: 3px 12px; font-size: 13px; font-weight: 600;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <span class="pill">عربي · English</span>
+  <h1>كاشف الأسلوب</h1>
+  <p class="sub">تلزق نص خبر، فيديك تقدير من طريقة الكتابة، ومعاه رقم بيقول قوة التقدير.
+     مش فحص حقائق، ومش حكم على الخبر.</p>
+
+  <a class="btn" href="https://github.com/samygamalelshaeir-lab/style-check/releases/latest">
+    نزّل البرنامج لويندوز
+    <small>StyleCheck.exe · ملف واحد، مفيش تثبيت</small>
+  </a>
+  <p class="note">مجاني ومفتوح المصدر · مفيش نت بعد التنزيل · مفيش حساب · ويندوز 10 و11</p>
+
+  <div class="card">
+    <h2 style="margin-top:0">بيعمل إيه بالظبط</h2>
+    <p style="margin:0">بيقرا الكلمات وطريقة الصياغة، ويقول إن الأسلوب أقرب لأخبار موثوقة
+       ولا لأخبار غير موثوقة، وبيحط رقم لقوة التقدير ده.</p>
+    <ul>
+      <li>مش بيتحقق من الحقائق، ومش بيفتح أي مصدر.</li>
+      <li>مش بيتحقق من المصدر ولا الكاتب ولا تاريخ النشر.</li>
+      <li>مفيش نسبة «صحة». الرقم هو قوة تقدير الموديل على النص، مش احتمال إن الخبر صح.</li>
+      <li>نص قصير؟ بيقولك إن التقدير أضعف. لغة تانية غير عربي وإنجليزي؟ بيقولك ومبيديكش رقم.</li>
+    </ul>
+  </div>
+
+  <h2>الأرقام، زي ما هي</h2>
+  <p class="note" style="margin-top:0">كل رقم متقاس على بيانات الموديل ما شافش نصها قبل كده، وكل لغة لوحدها.</p>
+
+  <table>
+    <tr><th>إنجليزي · 8,972 نص اختبار</th><th>القيمة</th></tr>
+    <tr><td>macro-F1</td><td>0.9869</td></tr>
+    <tr><td>معايرة الاحتمال (Brier)</td><td>0.0102</td></tr>
+  </table>
+
+  <div class="warn" style="margin-top:22px">
+    <strong>والمهم:</strong> على 23 مقال حالي من BBC وGuardian وAl Jazeera English
+    وNPR (مش رويترز)، البرنامج قال «غير موثوق» على <strong>21.7%</strong> منهم.
+    يعني تقريبًا كل خمس مقالات حقيقية من صحافة محترمة، واحدة بتتقال عليها غير موثوقة.
+  </div>
+
+  <table style="margin-top:22px">
+    <tr><th>عربي · اختبار «سيب جهة تحقق بره»</th><th>macro-F1</th></tr>
+    <tr><td>متصدقش</td><td>0.400</td></tr>
+    <tr><td>مسبار</td><td>0.491</td></tr>
+    <tr><td>فتبينوا</td><td>0.516</td></tr>
+    <tr><td>FactuelAFP / Verify-sy / مهارات</td><td>0.49 / 0.49 / 0.41</td></tr>
+  </table>
+  <p class="note">0.5 يعني زي التخمين. عشان كده التقدير العربي في البرنامج تجريبي،
+     والشاشة بتقول كده قبل ما تدوس. على نفس المنصة اللي اتدرب عليها بيجيب 0.99،
+     والرقم ده مش نتيجة.</p>
+
+  <h2>إزاي بيشتغل</h2>
+  <ul>
+    <li>النص بيتنضف: لينكات، سطور حقوق، صيغ التاريخ الصحفي، أسماء الجهات وأسماء العلم بتتشال.</li>
+    <li>بعد كده TF-IDF على حروف (2-4) على حدود الكلمة، وموديل LinearSVC بيرجّع مسافة من الحد الفاصل.</li>
+    <li>سيجمويد معاير بيحوّل المسافة لاحتمال، ومنه التقدير وقوته. الخطأ في المعايرة على بيانات ما اتدربش عليها: ECE 0.0023 إنجليزي و0.0042 عربي.</li>
+    <li>الموديلات JSON صغيرة، والتطبيق بيحسب بيها بـ Python عادي من غير scikit-learn، وفيه اختبار بيتأكد إن الحساب مطابق لحد 3.5e-07.</li>
+  </ul>
+
+  <h2>التحقق من الملف</h2>
+  <p style="margin:6px 0">SHA-256 لملف <code>StyleCheck.exe</code> في النسخة v1.0:</p>
+  <p class="hash"><code>SHA256_PLACEHOLDER</code></p>
+  <p class="note">في PowerShell: <code>Get-FileHash .\StyleCheck.exe -Algorithm SHA256</code></p>
+
+  <h2>قبل ما تشغّله</h2>
+  <p class="note" style="margin-top:0">الملف مش موقّع رقميًا، فـ SmartScreen ممكن يقول
+     «Windows protected your PC»: دوس More info ثم Run anyway. على أجهزة فيها
+     Smart App Control شغال، ويندوز ممكن يمنعه خالص. متغيّرش إعدادات حماية جهازك
+     عشان تشغّل برنامج من حد مش عارفه.</p>
+
+  <p class="foot">
+    الكود كله على <a href="https://github.com/samygamalelshaeir-lab/style-check">GitHub</a> ·
+    رخصة MIT · الداتا مش في المستودع، ومصادرها وتراخيصها مكتوبة في README.
+    <br>
+    <span dir="ltr" style="display:inline-block; margin-top:8px">Style Check · an estimate from writing style, not a fact-check.</span>
+  </p>
+
+</div>
+</body>
+</html>
